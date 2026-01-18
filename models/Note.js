@@ -22,11 +22,10 @@ const NoteSchema = new mongoose.Schema({
     }
 })
 
-NoteSchema.pre("save", function(next){
+NoteSchema.pre("save", function () {
     this.updateAt = Date.now()
-    next()
-
 })
+
 
 
 
