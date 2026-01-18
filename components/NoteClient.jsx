@@ -71,12 +71,14 @@ const NoteClient = ({ intialNotes }) => {
       const result = await res.json();
       if (result.success) {
         setNotes(notes.map((note) => (note._id === editingNoteId ? result.data : note)));
+          toast.success("Note update Sucessfully")
         setEditingNoteId(null);
         setTitle("");
         setContent("");
       }
     } catch (error) {
       console.log("Error editing note", error);
+         toast.error("Something went wrong")
     }
   };
 
